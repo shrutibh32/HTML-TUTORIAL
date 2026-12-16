@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h2>My Bank project</h2>
+  <div id="output"></div>
+
+  <script>
+    class bank {
+      constructor(name,balance) {
+        this.name=name;
+        this.balance=balance
+      }
+      //deposit method
+      deposit(amount){
+         this.balance= this.balance+amount; //500+1000=1500
+         //shruti deposited 1000. New balance: 1500
+         return `${this.name} deposited ${amount}.New balance:${this.balance}`;
+      }
+      //withdraw method
+      withdraw(amount){
+         if(amount>this.balance){
+          //sorry shruti not enoungh money balance is only 1300
+          return `Sorry ${this.name} Not enough money! balane is only ${this.balance} `;
+         }
+        this.balance=this.balance-amount; //1500-200=1300    1300-1400=-1  
+         return `${this.name} withdrawed ${amount}.New balance:${this.balance}`;
+      }
+      
+    }
+    let mybank=new bank("Shruti",500);
+    document.getElementById("output").innerHTML=mybank.deposit(1000);
+ document.getElementById("output").innerHTML=mybank.withdraw("200")
+  document.getElementById("output").innerHTML=mybank.withdraw(1400)
+     
+  </script>
+</body>
+</html>
