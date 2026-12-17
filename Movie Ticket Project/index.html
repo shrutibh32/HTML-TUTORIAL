@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movie Ticket Project</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+
+  <body>
+    <div class="main">
+      <!-- left form -->
+      <div class="box">
+        <h2>Book movie ticket</h2>
+        <input type="text" placeholder="Enter your name" id="name" />
+        <label for="moviename">Your movie</label>
+        <select name="moviename" id="moviename">
+          <option>Pushpa2</option>
+          <option>KGF</option>
+          <option>K3G</option>
+        </select>
+        <input
+          type="number"
+          placeholder="Number of tickets"
+          id="no_of_tickets"
+        />
+        <button onclick="bookticket()">Book ticket</button>
+      </div>
+      <!-- right form -->
+      <div class="box">
+        <h2>Your ticket</h2>
+        <div class="ticket" id="ticket">
+          <p id="ShowName"></p>
+          <p id="ShowMovieName"></p>
+          <p id="ShowCount"></p>
+          <p id="ShowPrice"></p>
+          <!-- price for each ticket*no of tickets -->
+          <p id="ShowGst"></p>
+          <p id="ShowTotalprice"></p>
+        </div>
+      </div>
+    </div>
+    <script>
+      class Movie {
+        //count-->No of tickets
+        constructor(name, moviename, count) {
+          this.name = name;
+          this.moviename = moviename;
+          this.count = count;
+        }
+        //Method 1: Price for each movie
+        getpricepermovie() {
+          if (this.moviename === "Pushpa2") return 200;
+          if (this.moviename === "KGF") return 300;
+          else return 400;
+        }
+        //Method 2: without gst
+        getprice() {
+          return this.getpricepermovie() * this.count;
+        }
+        //Method 3: with GST
+
+        getgst() {
+          return (this.getprice() * 18) / 100;
+        }
+        gettotalprice() {
+          return this.getprice() + this.getgst();
+        }
+      }
+      function bookticket() {
+        let name = document.getElementById("name").value;
+        let moviename = document.getElementById("moviename").value;
+        let count = document.getElementById("no_of_tickets").value;
+        if(name===""||count<=0){
+          alert("Name and count is required!");
+          return;
+        }
+
+        let ticket1 = new Movie(name, moviename, count);
+        document.getElementById("ShowName").innerText = "Name: "+ticket1.name;
+        document.getElementById("ShowMovieName").innerText = "Movie :"+ticket1.moviename;
+        document.getElementById("ShowCount").innerText = "tickets: "+ticket1.count;
+        document.getElementById("ShowPrice").innerText ="Price: "+ ticket1.getprice();
+        document.getElementById("ShowGst").innerText = "GST: "+ticket1.getgst();
+        document.getElementById("ShowTotalprice").innerText =
+         "TotalPrice: "+ ticket1.gettotalprice();
+      }
+    </script>
+  </body>
+</html>
