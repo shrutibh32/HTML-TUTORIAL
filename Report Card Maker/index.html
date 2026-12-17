@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Report Card Maker</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <div id="user-input">
+      <h2>Report Card Maker</h2>
+      <label for="name">Enter name:</label>
+      <input id="name" type="text" placeholder="Enter name:" /><br /><br />
+      <label for="Mmarks">Maths Marks(0-100)</label>
+      <input
+        id="Mmarks"
+        type="number"
+        placeholder="Maths Marks(0-100)"
+      /><br /><br />
+      <label for="Smarks">Science Marks(0-100)</label>
+      <input
+        id="Smarks"
+        type="number"
+        placeholder="Science Marks(0-100)"
+      /><br /><br />
+      <label for="Emarks">English Marks(0-100)</label>
+      <input
+        id="Emarks"
+        type="number"
+        placeholder="English Marks(0-100)"
+      /><br /><br />
+
+      <button onclick="generatecard()">Make Report Card</button>
+      <div id="output"></div>
+    </div>
+
+    <script>
+      class card {
+        constructor(name, maths, science, english) {
+          this.name = name;
+          this.maths = maths;
+          this.science = science;
+          this.english = english;
+        }
+
+        //show
+        Showdetails() {
+          this.totalmarks();
+          this.percentage();
+          this.gradedecision();
+          this.result();
+          document.getElementById("output").innerHTML = `
+          <h3>Report card</h3>
+           Name: ${this.name} <br> Maths: ${this.maths} | Science: ${this.science} | English: ${this.english}
+
+          Total Marks: ${this.totalmarks}/300 Percentage: ${this.percentage} Grade: ${this.grade}
+          
+          ${this.finalresult}
+          `;
+        }
+        //calculating total marks
+        totalmarks() {
+          this.totalmarks = this.maths + this.science + this.english;
+        }
+        //calculating percentage
+        percentage() {
+          this.percentage = (this.totalmarks / 300) * 100;
+        }
+        //grade
+        // Grade
+        gradedecision() {
+          if (this.percentage >= 80) {
+            this.grade = "A";
+          } else if (this.percentage >= 70) {
+            this.grade = "B";
+          } else if (this.percentage >= 60) {
+            this.grade = "C";
+          } else {
+            this.grade = "D";
+          }
+        }
+        //decide pass/fail
+
+        result() {
+          if (this.grade == "A" || this.grade == "B" || this.grade == "C") {
+            this.finalresult = "Passed";
+          } else {
+            this.finalresult = "Failed";
+          }
+        }
+      }
+      function generatecard() {
+        let name = document.getElementById("name").value;
+        let maths = Number(document.getElementById("Mmarks").value);
+        let science = Number(document.getElementById("Smarks").value);
+        let english = Number(document.getElementById("Emarks").value);
+        if (name === "" || maths > 100 || science > 100 || english > 100) {
+          alert("Enter name and marks within 100");
+          return;
+        }
+        let mycard = new card(name, maths, science, english);
+        mycard.Showdetails();
+      }
+    </script>
+  </body>
+</html>
