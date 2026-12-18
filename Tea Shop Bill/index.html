@@ -1,0 +1,44 @@
+<!-- use of functions -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tea Shop Bill</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="main">
+    <!-- left form -->
+    <div class="box">
+      <h2>Tea Shop</h2>
+      <input type="text" placeholder="Your name" id="name">
+      <input type="number" placeholder="Number of Tea Cups" id="no_of_cups">
+      <button onclick="bill()">Make Bill</button>
+    </div>
+    <!-- right form -->
+     <div id="box"></div>
+  </div>
+  <script>
+    function gettotal(no_of_cups) {
+       let pricepercup=20;
+      return no_of_cups*pricepercup;
+    }
+    function getgreeting(name) {
+      return "Bill for: "+name;
+    }
+    function bill() {
+      let name=document.getElementById("name").value;
+      let cups=document.getElementById("no_of_cups").value;
+      let total=gettotal(cups);
+      let greeting=getgreeting(name);
+      let bill=document.getElementById("box");
+bill.innerHTML=greeting+"<br>"+"Cups: "+cups+"<br>Price per cup: 20"+"<br>Total: "+total+"<br>Thank you for visiting!";
+    }
+    
+   
+    
+  </script>
+</body>
+</html>
