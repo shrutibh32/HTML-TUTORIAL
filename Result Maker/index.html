@@ -1,0 +1,55 @@
+<!-- if else -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Result Maker</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="main">
+
+ 
+  <div class="box">
+    <h2>Result checker</h2>
+    <p>Enter your details to check your result</p>
+    <input type="text" placeholder="Student name" id="name">
+    <input type="number" placeholder="Marks out of 100" id="marks">
+    <button onclick="showresult()">Check Result</button>
+  </div>
+  <div id="result"></div>
+   </div>
+  <script>
+    function decidegrade(marks){
+        if (marks>=90) {
+          return "A";
+        } else if(marks>=75) {
+          return "B";
+        }else if(marks>=35){
+          return "Pass";
+        }else{
+          return "Fail";
+        }
+    }
+    function decide_good_bad(marks){
+      let grade=decidegrade(marks);
+      if(grade==='A'||grade==='B'||grade==='Pass'){
+        return "Very Good";
+      }else{
+        return "Very Bad";
+      }
+    }
+    function showresult() {
+      let name=document.getElementById("name").value;
+      let marks=document.getElementById("marks").value;
+      let grade=decidegrade(marks);
+      let gb=decide_good_bad(marks);
+
+      let result=document.getElementById("result");
+
+      result.innerHTML="Result"+"<br>"+name+"<br>Marks: "+marks+"<br>Grade: "+grade+"<br>"+gb;
+    }
+  </script>
+</body>
+</html>

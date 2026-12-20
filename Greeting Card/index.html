@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Greeting Card</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="main">
+    <input type="text" placeholder="Your name" id="name" oninput="showName()">
+    <div id="card">
+      <h2 id="friend">Hello friend Welcome</h2>
+      <p>Wishing you a wonderful day</p>
+      <p>Change card color</p>
+      <button id="pink" onclick="changeColor('#ea49f2')">Pink</button>
+      <button id="blue" onclick="changeColor('#3cb7f0')">Blue</button>
+      <button id="green" onclick="changeColor('#33d438')">Green</button>
+      <p>Try typing a new name!</p>
+    </div>
+  </div>
+  <script>
+    function showName(){
+      let name=document.getElementById("name").value;
+     if(name===""){
+      return "friend";
+     }
+     let greeting =document.getElementById("friend");
+     greeting.innerText="Hello "+name+" welcome";
+    }
+    function changeColor(color) {
+      document.getElementById("card").style.background=color;
+    }
+  </script>
+</body>
+</html>
