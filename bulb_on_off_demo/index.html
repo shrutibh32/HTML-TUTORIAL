@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bulb Project</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body id="room">
+    
+      <div id="bulb">💡</div>
+      <h2 id="text">Bulb is OFF</h2>
+      <button id="on" onclick="bulbON()" style="background:#4CAF50">ON</button>
+      <button id="off" onclick="bulbOFF()" style="background:#f44336">OFF</button>
+
+      <script>
+        function bulbON() {
+         document.getElementById("bulb").style.filter = "grayscale(0%)";
+          document.getElementById("room").style.background="#f0c735";
+          document.getElementById("text").innerText="Bulb is "+"ON";
+          document.getElementById("text").style.color="black";
+
+        }
+         function bulbOFF() {
+          document.getElementById("bulb").style.filter="grayscale(100%)";
+          document.getElementById("room").style.background="#263238";
+          document.getElementById("text").innerText="Bulb is "+"OFF";
+          document.getElementById("text").style.color="white";
+
+        }
+      </script>
+ 
+</body>
+</html>
