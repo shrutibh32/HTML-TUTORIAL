@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>fruit list</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div id="main">
+    <h2>My Favourite Fruits</h2>
+    <input type="text" placeholder="Fruit name" id="fruitname">
+    <button onclick="add()">ADD</button>
+    <ul id="listoffruits"></ul>
+  </div>
+  <script>
+    let fruits=["Apple","Banana","Kiwi"];
+  
+    function showlist() {
+      let html="";
+      for(let i=0;i<fruits.length;i++ ){
+          html+="<li>"+fruits[i]+
+            "<button onclick='deletefruit(" + i + ")'>Delete</button></li>";
+      }
+      document.getElementById("listoffruits").innerHTML=html;
+    }
+    function add() {
+        let fruitname=document.getElementById("fruitname").value;
+      fruits.push(fruitname);
+      
+      showlist();
+    }
+    function deletefruit(index){
+      fruits.splice(index,1);
+      showlist();
+    }
+    showlist();
+  </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!-- //add task
+//show all tasks
+//delete task
+total tasks -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My todo list</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <div id="main">
+      <input type="text" placeholder="Your task" id="taskname" />
+      <button onclick="add()">ADD</button>
+      <div id="tabs">
+        <button id="alltab" onclick="showtab('all')">All</button>
+        <button onclick="showtab('active')">Active</button>
+        <button onclick="showtab('completed')">Completed</button>
+      </div>
+      <ul id="listoftasks"></ul>
+      <p id="total"></p>
+    </div>
+    <script>
+      let tasks = [
+        { name: "Study", completed: false },
+        { name: "Drink", completed: false },
+        { name: "Sleep", completed: false },
+      ];
+      let currentTab = "all";
+      function add() {
+        let taskname = document.getElementById("taskname").value;
+        if (taskname === "") {
+          alert("Please enter task name");
+          return;
+        }
+        tasks.push({ name: taskname, completed: false });
+        showlist();
+      }
+      function showtab(tab) {
+        currentTab = tab;
+        showlist();
+      }
+
+      function showlist() {
+        let html = "";
+        for (let i = 0; i < tasks.length; i++) {
+          // Skip tasks that don't belong to the selected tab
+          if (currentTab === "active" && tasks[i].completed) {
+            continue;
+          }
+          if (currentTab === "completed" && !tasks[i].completed) {
+            continue;
+          }
+          html += `<li> 
+            <input type="checkbox"
+${tasks[i].completed ? "checked" : ""}
+onchange="completetask(${i})">
+             <span style="${tasks[i].completed ? "text-decoration: line-through; color: gray;" : ""}">
+                ${tasks[i].name}
+            </span>
+              <button onclick="deletetask(${i})">Delete</button>
+              </li>`;
+        }
+        document.getElementById("listoftasks").innerHTML = html;
+        document.getElementById("total").innerText =
+          "Total tasks: " + tasks.length;
+      }
+      function completetask(index) {
+        tasks[index].completed = !tasks[index].completed;
+
+        showlist();
+      }
+      function deletetask(index) {
+        tasks.splice(index, 1);
+        showlist();
+      }
+
+      showlist();
+    </script>
+  </body>
+</html>
