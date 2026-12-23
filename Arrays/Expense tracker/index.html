@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense tracker</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div id="main">
+    <h2>My expense tracker</h2>
+    <!-- user input -->
+    <div id="container">
+      <input type="text" placeholder="Expense name" id="name">
+      <input type="number" placeholder="Amount" id="amount">
+      <button id="add" onclick="add()">Add expense</button>
+    </div>
+    <div id="output"></div>
+    <div id="total">Total</div>
+    <button id="delete" onclick="delete_expense()">Delete</button>
+  </div>
+  <script>
+    let expenses=["Tea","Bus","Lunch"];
+    let amount=[20,50,80];
+    function add() {
+      let expensename=document.getElementById("name").value;
+      let amounts=document.getElementById("amount").value
+      if(expensename==="" || amounts===""){
+        alert("Please enter name and amount");
+        return;
+      }
+        expenses.push(expensename);
+        amount.push(Number(amounts));
+        document.getElementById("name").value="";
+        document.getElementById("amount").value="";
+        showlist();
+      
+    }
+    function showlist(){
+      let html="";
+      let total=0;
+      for(let i=0;i<expenses.length;i++){
+        html+=` 
+                <div id=item><span> ${i+1}. ${expenses[i]}</span><b>🤑${amount[i]}</b></div>`;
+        total+=amount[i];
+      }
+      document.getElementById("output").innerHTML=html;
+        document.getElementById("total").innerText="Total 🤑"+total;
+    }
+    function delete_expense() {
+      expenses.pop();
+      amount.pop();
+      showlist();
+    }
+    showlist();
+  </script>
+</body>
+</html>
